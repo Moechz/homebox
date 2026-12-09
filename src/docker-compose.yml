@@ -28,10 +28,14 @@
 
 services:
   homeboxdocker:
-    image: sysadminsmedia/homebox:0.27.1
+    image: sysadminsmedia/homebox:0.27.1@sha256:9d0b64776c694f018c0ca06faf52105a33ca376024f46bb58e6ab0e2b728bb61
     container_name: homeboxdocker
     restart: unless-stopped
     user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
@@ -41,10 +45,15 @@ services:
     environment:
       TZ: "Asia/Shanghai"
       HBOX_LOG_LEVEL: "info"
+      # Privacy: no phone-home by default. The upstream default for
+      # check_github_release is true (hourly GET to api.github.com); we turn it
+      # off so the package makes no outbound request after the image pull.
+      HBOX_OPTIONS_GITHUB_RELEASE_CHECK: "false"
+      HBOX_OPTIONS_ALLOW_ANALYTICS: "false"
     volumes:
       - /Volume1/DockerAppData/homeboxdocker/data:/data
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:7745/ || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:7745/api/v1/status || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

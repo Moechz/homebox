@@ -79,7 +79,25 @@ chk(cfg_port == int(spec["host_port"]),
 _cfg_noversion = {k: v for k, v in cfg.items() if k not in ("version", "low_version")}
 chk(not re.search(r"\d+\.\d+\.\d+\.\d+", json.dumps(_cfg_noversion, ensure_ascii=False)),
     "config.ini must not contain a hardcoded IP")
-for key in ("help", "official", "Official"):
+# P3: more than one Homebox listing already exists in the App Center. The
+# display name must be distinguishable from the bare upstream name.
+chk(cfg.get("name", "").strip().lower() != "homebox",
+    "P3: display name must be distinguishable from other Homebox listings")
+
+# C5/P2: help must be a rendered, publicly reachable help document. A
+# github.com/<owner>/<repo>/blob|tree|raw/... URL is a source-browsing page and
+# was rejected by the reviewer, so it fails the build now.
+_h = cfg.get("help") or ""
+chk(_h, "config.ini must define help")
+chk(_h.startswith("https://"), "help must be an https URL")
+chk(re.search(r"^https?://(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)",
+              _h) is None, "help must not point at a private or loopback address")
+chk("file:" not in _h and not _h.startswith("/"), "help must not be a file: URL or a path")
+chk(re.search(r"github\.com/[^/]+/[^/]+/(blob|tree|raw)/", _h) is None,
+    "help must not point at a source-browsing page (P2): use a rendered help page")
+chk(_h.startswith("https://moechz.github.io/"),
+    "help must be the rendered GitHub Pages help document (docs/index.md)")
+for key in ("official", "Official"):
     v = cfg.get(key)
     if v:
         chk(v.startswith("https://github.com/"),
@@ -121,6 +139,9 @@ try:
     chk(not svg_root.attrib.get("width") and not svg_root.attrib.get("height"),
         "icon must not set width/height (store renders intrinsic size)")
     chk(n_elems <= 50, f"icon has {n_elems} elements (limit 50)")
+    chk(not re.search(r'<rect[^>]*\bwidth="(?:512|[3-9]\d\d)"[^>]*\bheight="(?:512|[3-9]\d\d)"',
+                      svg_txt),
+        "G7: icon must have a transparent background (no full-canvas rect)")
 except ET.ParseError as e:
     errs.append(f"icon is not valid XML: {e}")
     n_elems = -1
@@ -150,6 +171,8 @@ chk(socket_ok or "group_add" not in comp_nc,
 chk(re.search(r"ghcr\.io|quay\.io|lscr\.io|registry\.", comp_nc) is None,
     "images must come from Docker Hub (bare names)")
 chk(":latest" not in comp_nc, "image must use a fixed tag, never :latest")
+chk("@sha256:" in spec["image"],
+    "image must be pinned by digest as well as tag (T1/V7)")
 chk(f"image: {spec['image']}" in comp_nc, f"compose must pull exactly {spec['image']}")
 upstream = spec.get("upstream_version") or ver.split("-")[0]
 chk(re.search(rf"image:\s*{re.escape(spec['image'])}\s*$", comp_nc, re.M) is not None,

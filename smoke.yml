@@ -1,0 +1,7 @@
+checks:
+  - url: /
+    expect_status: [200]
+    min_bytes: 1000
+  - url: /api/v1/status
+    expect_status: [200]
+    expect_body: "\"health\":true"

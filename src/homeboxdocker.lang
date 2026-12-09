@@ -9,187 +9,209 @@
 #   tosdocker lang <app>          to re-render this file
 #   tosdocker translate <app>     to see what still needs translating
 # ===========================================================================
+
 [en-us]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [zh-cn]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "习惯打卡与连续天数统计，界面简洁。"
-release_note = "1. First release."
-important    = "首次使用请打开网页完成初始化。数据保存在 DockerAppData/beaverhabitsdocker，重启和升级不会丢失。容器以 uid 1000 运行，挂载目录需对该用户可读。需要 DockerEngine；Docker Hub 不可达时先配置镜像加速。卸载并删除数据前请备份。局域网内为 HTTP。"
+descript     = "Homebox 是一个自托管的家庭物品清单：登记物品、位置、标签和自定义字段，添加照片与文档附件，记录保修、维护和购买价格，生成二维码标签，导入或导出 CSV 与 ZIP 备份。支持多用户与分组、API 密钥、可选 OIDC 单点登录和可选通知。本应用以非 root 容器运行官方 Docker Hub 镜像，SQLite 数据库与附件保存在应用数据目录。"
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "打开 8144 端口的网页并注册第一个账号。数据保存在 /Volume1/DockerAppData/homeboxdocker/，重启和升级不会丢失。容器以 uid 1000 运行。默认关闭统计与更新检查。局域网内为纯 HTTP：对公网开放前请使用 TLS 反向代理或 VPN。卸载并删除数据前请备份。完整帮助与隐私政策见“帮助”链接。"
+
 
 [zh-hk]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "习惯打卡与连续天数统计，界面简洁。"
-release_note = "1. First release."
-important    = "首次使用請開啟網頁完成初始化。資料保存在 DockerAppData/beaverhabitsdocker，重新啟動和升級不會遺失。容器以 uid 1000 運行，掛載目錄需對該使用者可讀。需要 DockerEngine；Docker Hub 不可達時先設定鏡像加速。解除安裝並刪除資料前請備份。區域網路內為 HTTP。"
+descript     = "Homebox 是一個自託管的家庭物品清單：登記物品、位置、標籤和自訂欄位，加入相片與文件附件，記錄保養、維護和購買價格，產生二維碼標籤，匯入或匯出 CSV 與 ZIP 備份。支援多使用者與群組、API 金鑰、可選 OIDC 單一登入和可選通知。本應用以非 root 容器執行官方 Docker Hub 鏡像，SQLite 資料庫與附件保存在應用資料目錄。"
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "開啟 8144 埠的網頁並註冊第一個帳號。資料保存在 /Volume1/DockerAppData/homeboxdocker/，重新啟動和升級不會遺失。容器以 uid 1000 執行。預設關閉統計與更新檢查。區域網路內為純 HTTP：對外網開放前請使用 TLS 反向代理或 VPN。解除安裝並刪除資料前請備份。完整說明與隱私權政策見「說明」連結。"
+
 
 [fr-fr]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [de-de]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [it-it]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [es-es]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [hu-hu]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [ja-jp]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [ko-kr]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [pl-pl]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [ru-ru]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [tr-tr]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [pt-pt]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [ar-sa]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [cs-cz]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [he-il]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [id-id]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [nb-no]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [nl-nl]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [sv-se]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [th-th]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."
+
 
 [vi-vn]
-name         = "Homebox"
+name         = "Homebox Inventory"
 auth         = "sysadminsmedia"
 version      = "@@VERSION@@"
-descript     = "Homebox is a home inventory and asset manager: track items, locations, labels, warranties, serial numbers and attachments, with QR labels and CSV import/export. This package runs the Docker Hub image as a non-root container and keeps its SQLite database and files in the application data folder."
-release_note = "1. First release."
-important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. The container runs as uid 1000; the API key pepper is generated on first start. Needs DockerEngine; configure a registry mirror if Docker Hub is unreachable. Back up the data folder before uninstalling with data removal. Plain HTTP on the LAN."
-
+descript     = "Homebox is a self-hosted home inventory: catalogue items, locations, tags and custom fields, attach photos and documents, track warranties, maintenance and purchase prices, print QR labels and import or export CSV and ZIP backups. It supports multiple users and groups, API keys, optional OIDC single sign-on and optional notifications. The package runs the official Docker Hub image as a non-root container and keeps its SQLite database and attachments in the application data folder."
+release_note = "Rectified per review comments. 1. Renamed the listing to Homebox Inventory to resolve the duplicate display name (P3). 2. Added NOTICE and a complete PRIVACY policy plus a rendered help page on GitHub Pages (C2 C3 C4 C5 C7 C10). 3. Disclosed actual runtime data flows and disabled the hourly GitHub update check and optional analytics by default (C6 C8). 4. Rewrote the English, Simplified Chinese and Traditional Chinese descriptions to match the delivered features (C9). 5. Replaced the icon with a transparent-background SVG (G7). 6. Documented LAN-only HTTP and TLS reverse-proxy guidance (G8). 7. Pinned the image digest and added an OSV/CVE reachability note, no upstream release newer than 0.27.1 is available (T1)."
+important    = "Open the web UI on port 8144 and register the first account. Data lives in /Volume1/DockerAppData/homeboxdocker/ and survives restarts and updates. Runs as uid 1000. Analytics and update checks are disabled by default. Plain HTTP on the LAN: use a TLS reverse proxy or VPN before exposing it to the internet. Back up the data folder before uninstalling with data removal. Full help and privacy policy: see the Help link."

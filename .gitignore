@@ -8,7 +8,6 @@
 # --- internal project documents: kept locally, never published ---
 AGENTS.md
 HANDOFF.md
-/docs/
 
 # --- build machine noise ---
 .DS_Store
